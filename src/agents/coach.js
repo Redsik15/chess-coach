@@ -65,7 +65,7 @@ function describeError(m, game) {
     text = `Con ${label} dejaste a tu rey sin defensa: el rival tenía mate${threat}. Lo correcto era ${best}.`;
   } else if (tags.includes('hanging_piece') && d.hanging) {
     const what = d.hanging.piece && d.hanging.piece !== 'p'
-      ? `${pieceWithArticle(d.hanging.piece)}${d.hanging.square ? ` de ${d.hanging.square}` : ''} colgado${['r', 'q'].includes(d.hanging.piece) ? 'a' : ''}`
+      ? `${pieceWithArticle(d.hanging.piece)}${d.hanging.square ? ` de ${d.hanging.square}` : ''} colgad${['r', 'q'].includes(d.hanging.piece) ? 'a' : 'o'}`
       : `material colgado (${plural(d.hanging.loss, 'punto', 'puntos')})`;
     const how = d.hanging.captureSan ? `; el rival lo podía ganar con ${toSpanishSan(d.hanging.captureSan)}` : '';
     text = `Jugaste ${label} y dejaste ${what}${how}. Lo correcto era ${best}, que mantenía todo defendido.`;
