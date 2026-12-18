@@ -1,6 +1,6 @@
 # Chess Coach — Arquitectura y contratos
 
-App local (Node 22, ESM, Express) que analiza tus partidas de chess.com con Stockfish y actúa como entrenador.
+App local (Node 20 o más nuevo —probado en 20 y 22—, ESM, Express) que analiza tus partidas de chess.com con Stockfish y actúa como entrenador.
 Internamente está organizada como un **equipo de agentes**, cada uno con una responsabilidad:
 
 | Agente | Archivo | Qué hace |
@@ -206,15 +206,17 @@ export class Orchestrator extends EventEmitter {
   async onGameFinished(rawGame)                    // analiza, informe post-partida, emite 'analysis-ready' { gameId, report }
 }
 ```
-Eventos SSE (`GET /api/events`): `progress {jobId, done, total, message}`, `analysis-ready {gameId, headline}`, `watch-status {...}`, `ongoing {count}`, `error {message}`.
+Eventos SSE (`GET /api/events`): `progress {jobId, done, total, message, percent}`, `job-done {...}`, `game-detected {...}`, `analysis-ready {gameId, headline}`, `watch-status {...}`, `ongoing {count, opponents}`, `error {message}`. Latido (`: ping`) cada 25 s.
 
 REST (`src/server.js`):
-- `GET /api/state` → `{ username, watching, gamesAnalyzed, job, engineReady }`
+- `GET /api/state` → `{ username, watching, watch, ongoing, gamesAnalyzed, exercisesDue, exercisesTotal, hasProfile, job, engineReady, lastReady, demo }`
 - `POST /api/user {username}`; `POST /api/sync {months, limit}` → `{ jobId }`
 - `GET /api/games` → resumen por partida; `GET /api/games/:id` → `{ analysis, report }`
 - `GET /api/profile`
 - `GET /api/exercises?due=1`; `POST /api/exercises/:id/attempt { moves: [uci...] }` → resultado de `checkAttempt` (+ srs actualizado cuando `done`)
-- `POST /api/watch { enabled }`
+- `POST /api/watch { enabled }`; `POST /api/watch/check` (chequeo inmediato, requiere la vigilancia encendida)
+- Solo en modo demo: `POST /api/demo/finish-live-game` (le pide al chess.com simulado que "termine" una partida en vivo)
+- `GET /api/exercises/:id` → un ejercicio
 - Estáticos: `public/`, y `/vendor/chess.js` servido desde `node_modules/chess.js/dist/esm/`.
 
 ## 7. Datos de ejemplo y servidor simulado (mock/)

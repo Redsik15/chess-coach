@@ -218,6 +218,18 @@ test('vigilancia + demo: solo avisa al terminar la partida', async () => {
   sse.close();
 });
 
+test('cambiar de usuario no arrastra el último informe del anterior', async () => {
+  const before = await api('GET', '/api/state');
+  assert.ok(before.body.lastReady, 'hay un informe del usuario anterior');
+  const u = await api('POST', '/api/user', { username: 'otro_jugador' });
+  assert.equal(u.status, 200);
+  const st = await api('GET', '/api/state');
+  assert.equal(st.body.username, 'otro_jugador');
+  assert.equal(st.body.lastReady, null);
+  assert.deepEqual(st.body.ongoing, { count: 0, opponents: [] });
+  await api('POST', '/api/user', { username: 'demo_player' });
+});
+
 test('heartbeat del SSE', async () => {
   const chunks = [];
   await new Promise((resolve) => {

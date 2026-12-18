@@ -160,6 +160,11 @@ export function createApp({
       throw new HttpError(502, `No pude contactar a chess.com: ${err?.message || err}`);
     }
     const changed = state.username && state.username.toLowerCase() !== username.toLowerCase();
+    if (changed) {
+      // Lo que mostrábamos era del usuario anterior: no lo mezclemos con el nuevo.
+      state.lastReady = null;
+      state.ongoing = { count: 0, opponents: [] };
+    }
     await setUser(username);
     const settings = await store.getSettings();
     await store.saveSettings({ ...settings, username });
