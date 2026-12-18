@@ -1,0 +1,53 @@
+{
+  "chess_rapid": {
+    "last": {
+      "rating": 1190,
+      "date": 1797501957,
+      "rd": 45
+    },
+    "best": {
+      "rating": 1212,
+      "date": 1797501957,
+      "game": "https://www.chess.com/game/live/128004483249"
+    },
+    "record": {
+      "win": 5,
+      "loss": 8,
+      "draw": 1
+    }
+  },
+  "chess_blitz": {
+    "last": {
+      "rating": 1110,
+      "date": 1797505961,
+      "rd": 52
+    },
+    "best": {
+      "rating": 1170,
+      "date": 1797505961,
+      "game": "https://www.chess.com/game/live/128004269236"
+    },
+    "record": {
+      "win": 3,
+      "loss": 12,
+      "draw": 1
+    }
+  },
+  "fide": 0,
+  "tactics": {
+    "highest": {
+      "rating": 1342,
+      "date": 1794976409
+    },
+    "lowest": {
+      "rating": 812,
+      "date": 1776211200
+    }
+  },
+  "puzzle_rush": {
+    "best": {
+      "total_attempts": 22,
+      "score": 19
+    }
+  }
+}

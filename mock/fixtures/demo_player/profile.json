@@ -1,0 +1,17 @@
+{
+  "avatar": "https://images.chesscomfiles.com/uploads/v1/user/demo.jpeg",
+  "player_id": 314159265,
+  "@id": "https://api.chess.com/pub/player/demo_player",
+  "url": "https://www.chess.com/member/demo_player",
+  "name": "Demo Player",
+  "username": "demo_player",
+  "followers": 12,
+  "country": "https://api.chess.com/pub/country/AR",
+  "location": "Buenos Aires",
+  "last_online": 1797505961,
+  "joined": 1758931200,
+  "status": "basic",
+  "is_streamer": false,
+  "verified": false,
+  "league": "Wood"
+}
